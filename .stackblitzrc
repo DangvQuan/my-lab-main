@@ -1,3 +1,6 @@
 {
-  "startCommand": "npm run dev:frontend"
+  "startCommand": "npm run build && npm start",
+  "env": {
+    "PORT": "8081"
+  }
 }
