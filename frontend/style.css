@@ -1,0 +1,69 @@
+:root {
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+  color: #3b2a30;
+  background: #fff0f5;
+  --pink: #c2185b;
+  --dark-pink: #a70e48;
+  --border: #f4c0d2;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--dark-pink); }
+a:focus-visible { outline: 2px solid var(--dark-pink); outline-offset: 2px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 4rem; padding: .75rem 1.5rem; background: var(--pink); color: white; }
+.topbar a { color: inherit; font-size: 1.25rem; font-weight: 600; text-decoration: none; }
+.topbar a:focus-visible { outline-color: white; }
+.topbar span { text-align: right; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 1rem; padding: 1rem; }
+.panel { min-width: 0; min-height: 0; padding: .75rem; background: #fffafc; border-radius: 10px; box-shadow: 0 2px 8px #6b12301a; }
+.card { padding: 1rem; background: #fff7fa; border: 1px solid var(--border); border-radius: 10px; }
+h1, h2 { color: var(--dark-pink); line-height: 1.2; }
+h1 { margin: .75rem 0 1rem; font-size: 1.5rem; }
+h2 { margin: 0 0 .6rem; font-size: 1.1rem; }
+.users h1, .users h2 { margin: 0; padding: .25rem .5rem .75rem; }
+.users ul, .comment-list { padding: 0; list-style: none; }
+.users ul { margin: 0; }
+.users li { display: flex; gap: .4rem; align-items: center; min-height: 2.75rem; padding: .4rem .5rem; border-bottom: 1px solid #f7dce6; border-radius: 8px; }
+.users li:hover { background: #fce4ec; }
+.users .selected { background: #ffd9e5; }
+.name { flex: 1; color: inherit; text-decoration: none; }
+.selected .name { color: var(--dark-pink); font-weight: 600; }
+.name:hover, .comment-link:hover { text-decoration: underline; }
+.badge { min-width: 1.75rem; padding: .1rem .35rem; border-radius: 2rem; color: white; font-size: .83rem; text-decoration: none; text-align: center; }
+.green { background: #176b47; }
+.red { background: #ae2639; }
+.profile { padding: 1.25rem; }
+.profile-heading { display: flex; align-items: center; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+.profile-heading h1, .profile-heading p { margin: 0; }
+.avatar { display: grid; place-items: center; flex: 0 0 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--pink); color: white; font-size: 1.5rem; }
+dt { color: #775660; font-size: .8rem; font-weight: 600; text-transform: uppercase; }
+dd { margin: .15rem 0 .85rem; }
+.profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.25rem; }
+.button { display: inline-block; background: var(--pink); color: white; padding: .45rem .8rem; border-radius: 8px; font-weight: 600; text-decoration: none; }
+.button:hover { background: var(--dark-pink); }
+.photo { margin-bottom: 1.25rem; }
+.photo img { display: block; max-width: 100%; max-height: 420px; object-fit: contain; border-radius: 8px; }
+.comment { border-top: 1px solid #f7dce6; padding: .6rem 0; }
+.comment a { font-weight: 600; }
+.comment p { margin: .25rem 0; overflow-wrap: anywhere; }
+.muted { color: #775660; }
+.comment-link { display: flex; align-items: center; gap: 1rem; margin-bottom: .6rem; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.comment-link img { flex-shrink: 0; object-fit: cover; border-radius: 6px; }
+@media (min-width: 761px) {
+  #root { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  .panel { overflow: auto; }
+}
+@media (max-width: 760px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { max-height: 13rem; overflow: auto; }
+}
+.auth { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.auth .card { flex: 1 1 16rem; display: flex; flex-direction: column; gap: .6rem; padding: 1.25rem; }
+.auth input { padding: .45rem .6rem; border: 1px solid var(--border); border-radius: 8px; }
+.auth-actions { display: flex; align-items: center; gap: .6rem; margin-left: auto; }
+.auth-actions button, .comment-form button { cursor: pointer; border: none; font: inherit; }
+.auth-actions button { background: var(--pink); color: white; padding: .35rem .7rem; border-radius: 8px; font-weight: 600; }
+.auth-actions button:hover { background: var(--dark-pink); }
+.auth-actions button:disabled { opacity: .6; cursor: default; }
+.comment-form { display: flex; gap: .5rem; margin-top: .6rem; }
+.comment-form input { flex: 1; padding: .45rem .6rem; border: 1px solid var(--border); border-radius: 8px; }
