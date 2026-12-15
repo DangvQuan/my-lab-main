@@ -1,4 +1,4 @@
-# Photo Sharing — Lab 2
+# Photo Sharing — Lab 
 
 1. Dùng Node.js 22.12+ (hoặc 20.19+ trong dòng 20).
 2. Trên [MongoDB Atlas](https://cloud.mongodb.com), tạo database user có quyền đọc/ghi, thêm IP hiện tại vào Network Access rồi lấy URI **Connect → Drivers**. Tạo `.env` từ `.env.example` và điền `DB_URL`, có tên database riêng `photo_sharing_lab2` sau hostname. Không chia sẻ file `.env`.
