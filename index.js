@@ -14,7 +14,11 @@ app.use(session({
   secret: "photo-share-secret",
   resave: false,
   saveUninitialized: false,
-  cookie: { sameSite: "lax" },
+  // Cross-site previews (e.g. StackBlitz) need SameSite=None over HTTPS;
+  // local dev uses Lax, which browsers require alongside Secure=false.
+  cookie: process.env.NODE_ENV === "production"
+    ? { sameSite: "none", secure: true }
+    : { sameSite: "lax" },
 }));
 
 // Reject with 401 any API request from a user who is not logged in.
